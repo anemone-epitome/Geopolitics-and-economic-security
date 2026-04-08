@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Critical Minerals Strategy — Four-Actor Comparative Framework</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e1117;
+    --surface: #161b22;
+    --surface2: #1c2230;
+    --border: #2a3140;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --accent-us: #4493f8;
+    --accent-eu: #3fb950;
+    --accent-jp: #e05d44;
+    --accent-cn: #f0c040;
+    --accent-us-bg: rgba(68,147,248,0.08);
+    --accent-eu-bg: rgba(63,185,80,0.08);
+    --accent-jp-bg: rgba(224,93,68,0.08);
+    --accent-cn-bg: rgba(240,192,64,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.65;
+    padding: 2rem 1.5rem 4rem;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem;
+    margin-bottom: 0.3rem;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+
+  .subtitle {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1.5rem;
+  }
+
+  /* ---- ESPA SECTION ---- */
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.55rem;
+    margin: 2.5rem 0 1rem;
+    color: #fff;
+  }
+
+  .espa-intro {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    margin-bottom: 1.5rem;
+    max-width: 900px;
+  }
+
+  .pillar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .pillar-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem 1.3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pillar-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent-jp);
+  }
+
+  .pillar-num {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent-jp);
+    margin-bottom: 0.4rem;
+  }
+
+  .pillar-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 0.55rem;
+    color: #fff;
+  }
+
+  .pillar-desc {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .inst-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1.5rem 0 2rem;
+  }
+
+  .inst-chip {
+    background: var(--accent-jp-bg);
+    border: 1px solid rgba(224,93,68,0.25);
+    color: var(--accent-jp);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.35rem 0.85rem;
+    border-radius: 20px;
+  }
+
+  .note-box {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent-jp);
+    padding: 1rem 1.25rem;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+    max-width: 900px;
+  }
+
+  .note-box strong { color: var(--text); }
+
+  /* ---- TABLE ---- */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-top: 1rem;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+    min-width: 960px;
+  }
+
+  thead th {
+    background: var(--surface);
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    text-align: left;
+    padding: 0.9rem 1rem;
+    font-weight: 700;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    border-bottom: 2px solid var(--border);
+  }
+
+  thead th:first-child {
+    min-width: 170px;
+  }
+
+  thead th.us   { color: var(--accent-us); border-bottom-color: var(--accent-us); }
+  thead th.eu   { color: var(--accent-eu); border-bottom-color: var(--accent-eu); }
+  thead th.jp   { color: var(--accent-jp); border-bottom-color: var(--accent-jp); }
+  thead th.cn   { color: var(--accent-cn); border-bottom-color: var(--accent-cn); }
+
+  tbody td {
+    padding: 0.85rem 1rem;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    line-height: 1.55;
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+
+  tbody td:first-child {
+    font-weight: 600;
+    color: #fff;
+    font-size: 0.8rem;
+    background: var(--surface);
+    position: sticky;
+    left: 0;
+    z-index: 1;
+  }
+
+  tbody td:nth-child(2) { background: var(--accent-us-bg); }
+  tbody td:nth-child(3) { background: var(--accent-eu-bg); }
+  tbody td:nth-child(4) { background: var(--accent-jp-bg); }
+  tbody td:nth-child(5) { background: var(--accent-cn-bg); }
+
+  tbody tr:hover td { filter: brightness(1.15); }
+
+  .tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    margin-top: 0.35rem;
+  }
+
+  .tag-us { background: rgba(68,147,248,0.18); color: var(--accent-us); }
+  .tag-eu { background: rgba(63,185,80,0.18); color: var(--accent-eu); }
+  .tag-jp { background: rgba(224,93,68,0.18); color: var(--accent-jp); }
+  .tag-cn { background: rgba(240,192,64,0.18); color: var(--accent-cn); }
+
+  .footer-note {
+    margin-top: 1.5rem;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+  }
+
+  @media (max-width: 700px) {
+    h1 { font-size: 1.6rem; }
+    body { padding: 1.2rem 1rem 3rem; }
+    .pillar-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Critical Minerals &amp; REE Supply Chain Strategy</h1>
+<p class="subtitle">Four-Actor Comparative Framework &mdash; United States, European Union, Japan, China</p>
+
+<!-- ====== ESPA ARCHITECTURE ====== -->
+<h2 class="section-title">Japan's ESPA Institutional Architecture</h2>
+<p class="espa-intro">
+  The <strong>Economic Security Promotion Act</strong> (経済安全保障推進法), enacted May 2022 with phased implementation through May 2024, is Japan's principal legal framework for economic security. It emerged from a 2021 expert panel convened under the Cabinet Secretariat and reflects primarily <em>economic and industrial</em> priorities under METI's jurisdiction — notably, no defense or military specialists sat on the drafting panel. The Act rests on four interlocking systems ("pillars"):
+</p>
+
+<div class="pillar-grid">
+  <div class="pillar-card">
+    <div class="pillar-num">Pillar I</div>
+    <div class="pillar-title">Stable Supply of Critical Products</div>
+    <p class="pillar-desc">Designates "specified critical products" (11 categories incl. critical minerals, semiconductors, permanent magnets, storage batteries, LNG). Competent ministers approve supply-security business plans; government provides subsidies, loans, and interest subsidies via Japan Finance Corporation. Businesses submit plans for diversification, stockpiling, recycling, and domestic production.</p>
+  </div>
+  <div class="pillar-card">
+    <div class="pillar-num">Pillar II</div>
+    <div class="pillar-title">Essential Infrastructure Security</div>
+    <p class="pillar-desc">Screens foreign-made equipment and outsourcing contracts for 14 critical infrastructure sectors (electricity, gas, water, finance, telecom, transport, etc.). Operators must obtain prior government approval before installing "critical facilities" or outsourcing their maintenance. Designed to prevent infiltration and espionage through infrastructure dependencies.</p>
+  </div>
+  <div class="pillar-card">
+    <div class="pillar-num">Pillar III</div>
+    <div class="pillar-title">Critical Technology R&D</div>
+    <p class="pillar-desc">Establishes Public-Private Cooperation Councils (PPCCs) for joint technology development. Government shares classified research and threat intelligence with designated private partners. Designated funds support R&D in 27 technologies across four domains: oceans, outer space/airspace, cyber/inter-domain, and bio. Strong confidentiality obligations mirror national public service standards.</p>
+  </div>
+  <div class="pillar-card">
+    <div class="pillar-num">Pillar IV</div>
+    <div class="pillar-title">Patent Non-Disclosure</div>
+    <p class="pillar-desc">Allows classification of patent applications for dual-use technologies that could threaten national security if disclosed. Modeled on systems in the US, UK, and Germany. Compensates inventors for delayed or restricted publication. Prevents adversaries from learning about sensitive technological capabilities through patent filings.</p>
+  </div>
+</div>
+
+<p class="espa-intro" style="margin-bottom:0.8rem"><strong>Key Institutional Players:</strong></p>
+<div class="inst-row">
+  <span class="inst-chip">METI — Ministry of Economy, Trade &amp; Industry</span>
+  <span class="inst-chip">JOGMEC — Japan Org. for Metals &amp; Energy Security</span>
+  <span class="inst-chip">Cabinet Office — Economic Security Promotion Office</span>
+  <span class="inst-chip">NSS — National Security Secretariat (Econ. Division)</span>
+  <span class="inst-chip">MOFA — Trade &amp; Economic Security Bureau</span>
+  <span class="inst-chip">Minister of Economic Security (Cabinet-level post)</span>
+</div>
+
+<div class="note-box">
+  <strong>Analytical note:</strong> Japan's ESPA architecture is distinctive for its strong industry orientation and weak defense linkage — a reflection of Japan's pacifist security identity constraining military-economic integration. The Act explicitly balances "free and open economy as a principle" with selective government intervention, reflecting what scholars describe as <em>industrial policy for economic security</em> rather than the more defense-centric framing of the U.S. approach. JOGMEC, the operational linchpin, has no true U.S. equivalent — it combines the functions that in America are scattered across DOE, DFC, EXIM, and the DPA Title III program.
+</div>
+
+<!-- ====== COMPARATIVE TABLE ====== -->
+<h2 class="section-title">Four-Actor Comparative Framework</h2>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr>
+    <th>Dimension</th>
+    <th class="us">United States</th>
+    <th class="eu">European Union</th>
+    <th class="jp">Japan</th>
+    <th class="cn">China</th>
+  </tr>
+</thead>
+<tbody>
+
+<tr>
+  <td>Primary National Interest / Strategic Framing</td>
+  <td>National security &amp; defense industrial base; economic competitiveness secondary <br><span class="tag tag-us">SECURITY-LED</span></td>
+  <td>Climate neutrality &amp; clean energy industrial competitiveness; strategic autonomy <br><span class="tag tag-eu">CLIMATE-LED</span></td>
+  <td>"Simultaneous achievement" of energy security, economic growth, &amp; decarbonization; industrial resilience <br><span class="tag tag-jp">TRIPARTITE BALANCE</span></td>
+  <td>State resource sovereignty; industrial dominance &amp; technological self-sufficiency; geopolitical leverage <br><span class="tag tag-cn">DOMINANCE-LED</span></td>
+</tr>
+
+<tr>
+  <td>Role of Clean Energy / Climate Neutrality</td>
+  <td>Instrumentalized through IRA; clean energy is a vehicle for industrial policy, not a normative commitment. Current admin deprioritizes climate framing.</td>
+  <td>Central normative commitment: European Green Deal, Fit for 55, Climate Law binding target of net-zero by 2050. CRMA explicitly designed to serve green industrial policy.</td>
+  <td>Explicit national goal: carbon neutrality by 2050 (declared Oct 2020). GX Promotion Act (2023) &amp; GX2040 Vision (Feb 2025) integrate decarbonization with economic growth. 60% GHG cut by 2035, 73% by 2040. But framed as "realistic, phased transition" — more technology-neutral than EU.</td>
+  <td>World's largest deployer of renewables, EVs, and batteries. Climate goals (peak CO₂ by 2030, carbon neutrality by 2060) serve dual purpose: domestic industrial leadership + clean energy export dominance. Climate is instrumentalized for market capture, not primarily as normative commitment.</td>
+</tr>
+
+<tr>
+  <td>Key Legislation / Policy Framework</td>
+  <td>Defense Production Act (Title III); IRA (2022); CHIPS &amp; Science Act; Sec. 232 investigations; Executive Orders on critical minerals; Minerals Security Partnership (MSP)</td>
+  <td>Critical Raw Materials Act (CRMA, 2024); European Green Deal; Net-Zero Industry Act; EU Batteries Regulation; REPowerEU</td>
+  <td>Economic Security Promotion Act (ESPA, 2022); GX Promotion Act (2023); GX2040 Vision (2025); 7th Strategic Energy Plan (2025); Policy for Securing Stable Supply of Critical Minerals (2023)</td>
+  <td>Rare Earth Resources Management Regulations (Oct 2024); Export Control Law; National Plan for Mineral Resources (2016–2020); Made in China 2025; 14th Five-Year Plan; New Energy Vehicle Industry Plan</td>
+</tr>
+
+<tr>
+  <td>Lead Institutional Architecture</td>
+  <td>Fragmented: DOE, DOD (DPA/DLA), DOI/USGS, DFC, EXIM, Commerce (BIS). No single coordinating body equivalent to JOGMEC.</td>
+  <td>European Commission (DG GROW, DG Trade); European Critical Raw Materials Board; national-level agencies in member states. Multi-level governance challenge.</td>
+  <td>Centralized around METI: JOGMEC as operational linchpin (equity stakes, loans, guarantees, technical assistance). Cabinet Office econ. security apparatus. Dedicated Minister of Economic Security. Strong public-private coordination via PPCCs.</td>
+  <td>State Council / MIIT as lead; MOFCOM for export controls; SOEs as operational arm (China Northern Rare Earth, China Southern Rare Earth → merged into China Rare Earth Group, 2022). Party-state integration: strategic resources = state property.</td>
+</tr>
+
+<tr>
+  <td>Supply Chain Position</td>
+  <td>Major upstream potential (mining) but minimal midstream/downstream capacity. Dependent on China for ~90% of separated rare earths and nearly all permanent magnets. Rebuilding from near-zero.</td>
+  <td>Very limited mining; some refining capacity. Dependent on China for processing. Strong in downstream manufacturing (automotive, wind) but vulnerable at raw/intermediate stages.</td>
+  <td>No significant domestic mining. ~60% of rare earth imports from China. However, world-class midstream expertise: permanent magnet technology (Shin-Etsu, Hitachi Metals), separation tech, and 15+ years of JOGMEC-funded diversification investments globally.</td>
+  <td>~70% of global mining, ~91% of separation/refining, ~90% of permanent magnet production. Controls full vertical value chain. Monopoly on heavy rare earth separation (dysprosium, terbium). Also dominant in gallium, germanium, graphite, antimony processing.</td>
+</tr>
+
+<tr>
+  <td>Strategic Approach to Supply Diversification</td>
+  <td>Bilateral frameworks (Japan, Australia, Malaysia, Thailand); MSP multilateral coalition; domestic mine development + DPA offtake agreements (e.g., MP Materials $400M deal). Section 232 tariff investigations.</td>
+  <td>CRMA targets: 10% domestic extraction, 40% domestic processing, 25% from recycling by 2030. Strategic partnerships with resource-rich nations. European Raw Materials Alliance (ERMA). Strategic Projects fast-track permitting.</td>
+  <td>JOGMEC's "patient capital" model: long-term equity stakes, offtakes, and partnerships in Australia (Lynas), Canada, Africa. National strategic stockpile. Deep-sea mining R&D (Minamitorishima). Recycling &amp; substitution technologies developed post-2010. Bilateral frameworks with US, Australia.</td>
+  <td>Not diversifying away from self — diversifying <em>sources of input</em> and <em>markets for dominance</em>. Outward investments across Central Asia, Africa, Latin America via SOEs &amp; BRI. Consolidating domestic production under state control (China Rare Earth Group). Using export controls as geopolitical leverage.</td>
+</tr>
+
+<tr>
+  <td>Use of Export Controls / Trade Instruments</td>
+  <td>Primarily <em>import-focused</em>: tariffs, domestic content requirements (IRA), Section 232. Also outbound: semiconductor export controls to China (FDPR). Tariffs used as negotiating tool for mineral access deals.</td>
+  <td>Primarily <em>demand-side</em>: CRMA mandates supply diversification. Carbon Border Adjustment Mechanism (CBAM) for carbon-intensive imports. Anti-coercion instrument. WTO-compliant framework emphasis.</td>
+  <td>Primarily <em>defensive/inward</em>: ESPA infrastructure screening, FEFTA foreign investment screening. Outward: limited export controls. Emphasis on alliance coordination rather than unilateral trade instruments.</td>
+  <td><em>Offensive export controls</em> as primary geopolitical tool. 2023: Ga/Ge controls. Apr 2025: 7 heavy REEs restricted. Oct 2025: 5 more REEs + extraterritorial FDPR-style provisions + equipment/technology controls. Licensing system as "flexible tool" — can tighten/loosen by country, company, sector.</td>
+</tr>
+
+<tr>
+  <td>Catalyzing Crisis / Origin Story</td>
+  <td>COVID-19 supply chain disruptions (2020); semiconductor shortage; growing awareness of defense dependency on China. Trump-era tariff wars and Biden-era IRA accelerated policy.</td>
+  <td>Russia-Ukraine energy crisis (2022) exposed import dependency. REPowerEU pivoted from Russian energy; CRMA followed. Pre-existing Green Deal provided normative framework.</td>
+  <td>2010 Senkaku Islands crisis: China's rare earth export embargo after fishing boat incident. Japan's "full-circle moment" — 15 years of systematic diversification built from that trauma. Earliest mover among democracies.</td>
+  <td>No single crisis — rather, <em>deliberate strategy</em> since Deng-era designation of rare earths as strategically important (1992: "The Middle East has oil; China has rare earths"). State-directed consolidation, subsidy, and vertical integration over decades.</td>
+</tr>
+
+<tr>
+  <td>Relationship to Defense / Military</td>
+  <td>Tightly coupled: DOD directly funds rare earth projects, DPA Title III for magnet production. "Mine-to-magnet" supply chain framing. F-35, Virginia-class subs, Tomahawk missiles all REE-dependent.</td>
+  <td>Weakly coupled: EU defense is fragmented across member states. CRMA focuses on industrial/green, not military. Some member states (France, Germany) have bilateral defense-mineral links.</td>
+  <td>Present but <em>structurally weak</em>: ESPA drafted without defense specialists. Japan's pacifist security identity constrains military-economic integration. Critical minerals serve dual-use industries (automotive, robotics, electronics) more than explicit defense applications.</td>
+  <td>Fully integrated: military-civil fusion (MCF) doctrine. REE controls explicitly deny export licenses for foreign military end-use (MOFCOM Announcement No. 61, 2025). PLA modernization is a primary consumer of domestic rare earth production.</td>
+</tr>
+
+<tr>
+  <td>Alliance / Multilateral Strategy</td>
+  <td>Hub-and-spoke bilateral frameworks (Japan, Australia, Canada, UK). MSP (2022). Quad Critical Minerals Partnership (2025). Ad hoc coalition-building but limited institutional depth.</td>
+  <td>Internal single-market coordination. Strategic partnerships with Chile, Argentina, DRC, Australia, Canada. G7 coordination. Trade agreements with mineral-producing nations. ERMA public-private alliance.</td>
+  <td>Deeply alliance-embedded: U.S.-Japan CMA &amp; Framework (2025); JOGMEC partnerships globally; MSP member; Quad partner; AZEC (Asia Zero Emission Community) for regional clean energy leadership. CPTPP membership for rules-based trade.</td>
+  <td>BRI-embedded resource diplomacy across Central Asia, Africa, Latin America. Bilateral investment treaties. International Economic and Trade Cooperation Initiative on Green Mining (Nov 2025). WTO disputes against Western trade remedies. Prefers bilateral over multilateral frameworks it doesn't lead.</td>
+</tr>
+
+<tr>
+  <td>Recycling &amp; Circular Economy Emphasis</td>
+  <td>Emerging: DOE funding for recycling R&D. Limited operational scale. No comprehensive recycling mandates for REEs yet.</td>
+  <td>Strong: CRMA mandates 25% of consumption from recycling by 2030. EU Batteries Regulation requires recycled content. Circular economy is a core policy pillar.</td>
+  <td>Advanced: Post-2010 recycling investment is mature. Urban mining, magnet recycling, substitution R&D. GX2040 Vision includes "circular economy market" design for resource security. JOGMEC funds recycling tech development.</td>
+  <td>Growing: 2024 Rare Earth Regulations encourage "comprehensive utilization of secondary rare earth resources." State-directed recycling programs. But primary focus remains on extraction dominance rather than circularity.</td>
+</tr>
+
+<tr>
+  <td>Key Analytical Tension / Vulnerability</td>
+  <td>Fragmented institutional architecture; no patient-capital vehicle like JOGMEC; political volatility between admin priorities; high cost of rebuilding domestic capacity ($110/kg magnet offtake vs. ~$60/kg spot).</td>
+  <td>Ambitious targets but weak implementation tools. CRMA criticized as "toothless" for producers. Multi-level governance slows action. Defense dimension underdeveloped. 10% extraction target may be unrealistic.</td>
+  <td>Tension between de-risking from China and maintaining decarbonization pace (both require Chinese inputs). No domestic mining base. Alliance coordination essential but introduces dependency on U.S. policy volatility. "Realistic transition" framing risks slower decarbonization.</td>
+  <td>Overuse of export controls as coercion tool may accelerate permanent diversification ("one-shot bazooka" dilemma). Environmental damage from extraction. Domestic overcapacity in downstream products (EVs, solar). Demographic slowdown may reduce long-term industrial demand growth.</td>
+</tr>
+
+</tbody>
+</table>
+</div>
+
+<p class="footer-note">
+  Compiled for comparative policy analysis. Sources include: CSIS, Columbia CGEP, IEA, METI, SFA Oxford, Chatham House, Congressional Research Service, Wilson Center, NBR, East Asia Forum, and relevant legislative texts (ESPA, CRMA, GX Promotion Act, PRC Rare Earth Management Regulations). Data current through early 2026.
+</p>
+
+</body>
+</html>
